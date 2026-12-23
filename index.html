@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Galpão</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Galpão">
+<meta name="theme-color" content="#0c0d0e">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0d0e;color:#efe9dd;font:17px/1.45 system-ui,sans-serif;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+main{width:min(360px,100%);text-align:center}img{width:112px;height:112px;border-radius:26px}h1{margin:14px 0 6px;font-size:32px}p{margin:0 0 16px;color:#b9b2a5}
+input,button{width:100%;min-height:50px;border-radius:12px;font:600 17px system-ui,sans-serif;padding:0 14px}
+input{background:#15191b;border:1px solid #3c464a;color:#efe9dd;text-align:center;margin-bottom:10px}button{border:0;background:#f3d36b;color:#111}
+#barra{height:6px;border-radius:6px;background:#22282b;overflow:hidden}#barra i{display:block;height:100%;width:0;background:#f3d36b}[hidden]{display:none!important}
+#aviso{color:#ff9d92;min-height:1.45em;margin-top:12px}#dica{border:1px solid #30373a;border-radius:14px;padding:14px;margin-bottom:18px;color:#efe9dd}
+</style>
+</head>
+<body><main>
+<img src="icon-192.png" alt=""><h1>Galpão</h1>
+<div id="dica" hidden>Para jogar em tela cheia: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Digite o código lá, abrindo pelo ícone.</div>
+<form id="f" hidden><p>Versão de teste. Digite o código.</p><input id="c" aria-label="Código" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Entrar</button></form>
+<div id="carga" hidden><p id="txt">Abrindo…</p><div id="barra"><i></i></div></div>
+<p id="aviso" role="alert"></p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),GUARDA='galpao-app',limpa=t=>t.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+const le=()=>{try{return localStorage.getItem('galpao-codigo')||''}catch(e){return ''}},poe=c=>{try{c?localStorage.setItem('galpao-codigo',c):localStorage.removeItem('galpao-codigo')}catch(e){}};
+const pede=t=>{$('#carga').hidden=true;$('#f').hidden=false;$('#aviso').textContent=t||''};
+// pega o arquivo guardado no aparelho; se não tiver, baixa mostrando o progresso e guarda
+async function pega(nome,tam,anda){let cx=null;try{cx=await caches.open(GUARDA);const r=await cx.match(nome);if(r){const b=await r.arrayBuffer();if(b.byteLength===tam){anda(tam);return b}}}catch(e){}
+ const r=await fetch(nome);if(!r.ok)throw new Error('rede');const l=r.body.getReader(),u=new Uint8Array(tam);let n=0;for(;;){const{done,value}=await l.read();if(done)break;if(n+value.length>tam)throw new Error('rede');u.set(value,n);n+=value.length;anda(n)}
+ if(n!==tam)throw new Error('rede');
+ if(cx)try{await cx.put(nome,new Response(u.slice()));for(const k of await cx.keys()){const a=k.url.split('/').pop();if(a.endsWith('.bin')&&a!==nome&&a.split('-')[0]===nome.split('-')[0])await cx.delete(k)}}catch(e){}
+ return u.buffer}
+async function abre(b,chave){const u=new Uint8Array(b);let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},chave,u.subarray(12))}catch(e){throw new Error('codigo')}
+ const d=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new DataView(d).getUint32(0,true),ix=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n))),o={};
+ for(const k in ix)o[k]=new Uint8Array(d,4+n+ix[k][0],ix[k][1]);return o}
+let indo=false;
+async function entra(cod){if(indo)return;indo=true;$('#f').hidden=true;$('#dica').hidden=true;$('#carga').hidden=false;$('#aviso').textContent='';
+ try{const v=await(await fetch('versao.json')).json(),tot=v.jogo[1]+(v.dados?v.dados[1]:0),barra=n=>{$('#barra i').style.width=100*n/tot+'%';$('#txt').textContent=n<tot?'Baixando… '+Math.round(100*n/tot)+'%':'Abrindo…'};
+  const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(cod),'PBKDF2',false,['deriveKey']);
+  const chave=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(v.sal),c=>c.charCodeAt(0)),iterations:v.voltas},m,{name:'AES-GCM',length:256},false,['decrypt']);
+  const j=await abre(await pega(v.jogo[0],v.jogo[1],barra),chave);poe(cod);
+  const d=v.dados?await abre(await pega(v.dados[0],v.dados[1],n=>barra(v.jogo[1]+n)),chave):{},u={};
+  for(const k in d)u[k]=URL.createObjectURL(new Blob([d[k]],{type:k.endsWith('.json')?'application/json':k.endsWith('.png')?'image/png':'image/jpeg'}));
+  window.ARQ=k=>u[k]||k;const h=new TextDecoder().decode(j['index.html']);document.activeElement&&document.activeElement.blur();document.open();document.write(h);document.close();
+ }catch(e){indo=false;if(e.message==='codigo'){poe('');pede('Código errado. Tente de novo.')}else if(!window.DecompressionStream||!window.crypto||!crypto.subtle)pede('Este aparelho precisa ser atualizado (iOS 16.4 ou mais novo).');else{pede('Não consegui baixar. Veja a internet e tente de novo.');$('#c').value=cod}}}
+$('#f').onsubmit=e=>{e.preventDefault();const c=limpa($('#c').value);if(c)entra(c)};
+const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!app&&/iPhone|iPad|Android/.test(navigator.userAgent))$('#dica').hidden=false;
+if(le())entra(le());else pede();
+}
+</script>
+</body></html>
