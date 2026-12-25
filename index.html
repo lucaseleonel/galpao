@@ -22,7 +22,7 @@ main{width:min(360px,100%);text-align:center}img{width:112px;height:112px;border
 input,button{width:100%;min-height:50px;border-radius:12px;font:600 17px system-ui,sans-serif;padding:0 14px}
 input{background:#15191b;border:1px solid #3c464a;color:#efe9dd;text-align:center;margin-bottom:10px}button{border:0;background:#f3d36b;color:#111}
 #barra{height:6px;border-radius:6px;background:#22282b;overflow:hidden}#barra i{display:block;height:100%;width:0;background:#f3d36b}[hidden]{display:none!important}
-#aviso{color:#ff9d92;min-height:1.45em;margin-top:12px}#dica{border:1px solid #30373a;border-radius:14px;padding:14px;margin-bottom:18px;color:#efe9dd}
+#aviso{color:#ff9d92;min-height:1.45em;margin-top:12px}#dica,#pronto{border:1px solid #30373a;border-radius:14px;padding:14px;margin-bottom:18px;color:#efe9dd}
 @font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(site/barlow-400.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(site/barlow-600.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(site/barlow-condensed-700.woff2) format('woff2')}
@@ -52,13 +52,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #f2c53d;outline-offse
 <body><div id="site" hidden>
 <header class="topo"><div class="cx"><h1>Galpão<i>.</i></h1><p>Um armazém abandonado, um alambique velho e $200 no bolso. Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta.</p><button id="joga">Jogar agora</button><span class="nota">Grátis, no celular e no PC. Versão de teste: peça o código a quem te convidou.</span></div></header>
 <div class="cx"><section class="como"><div><h2>No iPhone</h2><ol><li><span>Abra esta página no <b>Safari</b>.</span></li><li><span>Toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</span></li><li><span>Abra pelo ícone, digite o código e jogue com o celular deitado.</span></li></ol></div>
-<div><h2>No PC</h2><ol><li><span>Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.</span></li><li><span>Clique em <b>Jogar agora</b> e digite o código.</span></li><li><span>Para ter o ícone no PC, clique em <b>Instalar</b><span id="barr"> na barra de endereço</span>.</span></li></ol><button id="instala" class="leve" hidden>Instalar</button></div></section>
+<div><h2>No PC</h2><ol><li><span>Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.</span></li><li><span>Clique em <b>Jogar agora</b> e digite o código.</span></li><li><span>Para ter o ícone no PC, clique em <b>Instalar</b><span id="barr"> na barra de endereço</span>. Depois, abra sempre pelo ícone.</span></li></ol><button id="instala" class="leve" hidden>Instalar</button></div></section>
 <section class="inv"><img src="site/invasao.jpg" width="844" height="390" loading="lazy" alt="Tiroteio dentro de um galpão rival"><div><h2>Invada outros galpões</h2><p>Compre arma, colete e mochila, entre no galpão de um rival ou de um amigo e saia com o que couber antes do tempo acabar.</p></div></section></div>
 <footer><div class="cx">O jogo se atualiza sozinho. Seu progresso fica salvo no aparelho, e com a conta ele vai junto do celular para o PC.</div></footer>
 </div><main>
 <img src="icon-192.png" alt=""><h1>Galpão</h1>
 <div id="dica" hidden>Para jogar em tela cheia: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Digite o código lá, abrindo pelo ícone.</div>
-<form id="f" hidden><p>Versão de teste. Digite o código.</p><input id="c" aria-label="Código" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Entrar</button><button type="button" id="volta" hidden>Voltar</button></form>
+<div id="pronto" hidden><b>Galpão instalado!</b><br>Da próxima vez, abra pelo ícone dele<span id="onde">, na área de trabalho ou no menu Iniciar</span>.</div>
+<form id="f" hidden><p>Versão de teste. Digite o código. Ele só é pedido uma vez.</p><input id="c" aria-label="Código" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Entrar</button><button type="button" id="volta" hidden>Voltar</button></form>
 <div id="carga" hidden><p id="txt">Abrindo…</p><div id="barra"><i></i></div></div>
 <p id="aviso" role="alert"></p>
 </main>
@@ -77,7 +78,7 @@ async function abre(b,chave){const u=new Uint8Array(b);let p;try{p=await crypto.
  const d=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new DataView(d).getUint32(0,true),ix=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n))),o={};
  for(const k in ix)o[k]=new Uint8Array(d,4+n+ix[k][0],ix[k][1]);return o}
 let indo=false;
-async function entra(cod){if(indo)return;indo=true;$('#f').hidden=true;$('#dica').hidden=true;$('#carga').hidden=false;$('#aviso').textContent='';
+async function entra(cod){if(indo)return;indo=true;$('#f').hidden=true;$('#dica').hidden=$('#pronto').hidden=true;$('#carga').hidden=false;$('#aviso').textContent='';
  try{const v=await(await fetch('versao.json')).json(),tot=v.jogo[1]+(v.dados?v.dados[1]:0),barra=n=>{$('#barra i').style.width=100*n/tot+'%';$('#txt').textContent=n<tot?'Baixando… '+Math.round(100*n/tot)+'%':'Abrindo…'};
   const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(cod),'PBKDF2',false,['deriveKey']);
   const chave=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(v.sal),c=>c.charCodeAt(0)),iterations:v.voltas},m,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -89,10 +90,13 @@ async function entra(cod){if(indo)return;indo=true;$('#f').hidden=true;$('#dica'
 $('#f').onsubmit=e=>{e.preventDefault();const c=limpa($('#c').value);if(c)entra(c)};
 const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(!app&&/iPhone|iPad|Android/.test(navigator.userAgent))$('#dica').hidden=false;
+if(/iPhone|iPad|Android/.test(navigator.userAgent)){$('#onde').hidden=true;if(!app)$('#dica').hidden=false}
 const site=v=>{$('#site').hidden=!v;document.body.classList.toggle('site',v);scrollTo(0,0)};
 $('#joga').onclick=()=>{site(false);$('#volta').hidden=false;pede();$('#c').focus()};$('#volta').onclick=()=>site(true);
-let ins=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ins=e;if(!/iPhone|iPad|Android/.test(navigator.userAgent)){$('#instala').hidden=false;$('#barr').hidden=true}});addEventListener('appinstalled',()=>{$('#instala').hidden=true});
+let ins=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ins=e;if(!/iPhone|iPad|Android/.test(navigator.userAgent)){$('#instala').hidden=false;$('#barr').hidden=true}});
+// acabou de instalar: a página vira a janela do jogo, então sai do site e explica o próximo passo
+const instalou=()=>{$('#instala').hidden=true;if(indo||le())return;site(false);$('#volta').hidden=true;$('#dica').hidden=true;$('#pronto').hidden=false;pede();$('#c').focus()};
+addEventListener('appinstalled',instalou);matchMedia('(display-mode:standalone),(display-mode:fullscreen)').addEventListener?.('change',e=>{if(e.matches&&innerHeight<screen.height&&!$('#site').hidden)instalou()});
 $('#instala').onclick=async()=>{if(!ins)return;const q=ins;ins=null;$('#instala').hidden=true;try{await q.prompt()}catch(e){}};
 if(le())entra(le());else if(app)pede();else site(true);
 }
