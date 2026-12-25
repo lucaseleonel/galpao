@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Galpão</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="icon" href="icon-192.png">
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0d0e;color:#efe9dd;font:17px/1.45 system-ui,sans-serif;padding:max(24px,env(safe-area-inset-top)) 24px}main{width:min(360px,100%);text-align:center}img{width:96px;height:96px;border-radius:24px}p{margin:14px 0 0;color:#b9b2a5}b{display:block;margin-top:14px;font-size:46px;letter-spacing:.06em;line-height:1}a{display:block;margin-top:18px;padding:13px;border-radius:12px;background:#f3d36b;color:#111;font-weight:600;text-decoration:none}[hidden]{display:none!important}</style></head>
+<body><main><img src="icon-192.png" alt=""><p id="t">Entrando…</p><b id="c" hidden></b><p id="d" hidden>Vale por 10 minutos</p><a id="v" href="./" hidden>Voltar ao Galpão</a></main>
+<script>
+// volta do Google. Se for o mesmo navegador do jogo, entra direto; se o iPhone abriu em outro lugar, mostra o código para digitar no app
+const URLS='https://galpao.galpao-servidor.workers.dev',$=s=>document.querySelector(s),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const fala=async(r,x)=>{let q,j;try{q=await fetch(URLS+'/'+r,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(x)});j=await q.json()}catch(e){throw new Error('Sem conexão. Volte e tente de novo.')}if(!q.ok)throw new Error(j.erro||'O servidor falhou.');return j};
+(async()=>{const h=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',location.pathname);let ida=null;try{ida=JSON.parse(ls('galpao-entrar'))}catch(e){}const mesmo=!!ida&&!!ida.n&&ida.n===h.get('state');
+ try{if(h.get('error'))throw new Error(h.get('error')==='access_denied'?'Você cancelou o login.':'O Google não deixou entrar.');if(!h.get('id_token'))throw new Error('Abra o Galpão e toque em Entrar com Google.');
+  const x=await fala('gentra',{id_token:h.get('id_token'),tok:mesmo&&ida.tok||undefined});
+  if(mesmo){ls('galpao-entrar',null);ls('galpao-conta-nova',JSON.stringify(x));location.replace('./');return}
+  const c=await fala('codigo',{tok:x.tok});await fala('sai',{tok:x.tok}).catch(()=>{});$('#t').textContent='Conta confirmada. Volte ao Galpão, toque em Usar código de outro aparelho e digite:';$('#c').textContent=c.cod.slice(0,3)+' '+c.cod.slice(3);$('#c').hidden=$('#d').hidden=false
+ }catch(e){ls('galpao-entrar',null);if(mesmo){ls('galpao-erro-entrar',JSON.stringify({m:e.message}));location.replace('./');return}$('#t').textContent=e.message;$('#v').hidden=false}})();
+</script></body></html>
