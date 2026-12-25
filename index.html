@@ -80,8 +80,8 @@ async function pega(nome,tam,anda){let cx=null;try{cx=await caches.open(GUARDA);
 async function abre(b,chave){const u=new Uint8Array(b);let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},chave,u.subarray(12))}catch(e){throw new Error('codigo')}
  const d=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new DataView(d).getUint32(0,true),ix=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n))),o={};
  for(const k in ix)o[k]=new Uint8Array(d,4+n+ix[k][0],ix[k][1]);return o}
-// PC de verdade (mouse) recebe a versão completa; celular e tablet, a leve
-const PC=matchMedia('(pointer:fine)').matches&&!/iPhone|iPad|Android/.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+// PC de verdade (mouse) recebe a versão completa, que ocupa uns 4 GB de memória; celular, tablet e PC com menos de 8 GB, a leve
+const PC=!(navigator.deviceMemory<8)&&matchMedia('(pointer:fine)').matches&&!/iPhone|iPad|Android/.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 let indo=false,baixou=false,grande=false;
 async function entra(cod){if(indo)return;indo=true;$('#f').hidden=true;$('#dica').hidden=$('#pronto').hidden=true;$('#carga').hidden=false;$('#aviso').textContent='';
  try{const v=await(await fetch('versao.json')).json(),pc=PC&&v.pc,vj=pc?v.pc.jogo:v.jogo,vd=pc?v.pc.dados:v.dados?[v.dados]:[],tot=vj[1]+vd.reduce((a,d)=>a+d[1],0);let foi=0;const barra=n=>{n+=foi;$('#barra i').style.width=100*n/tot+'%';$('#txt').textContent=n<tot&&baixou?'Baixando… '+Math.floor(100*n/tot)+'%'+(pc&&grande?' de '+Math.round(tot/1e6)+' MB. Só na primeira vez.':''):'Abrindo…'};
