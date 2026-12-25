@@ -41,20 +41,23 @@ button:focus-visible,input:focus-visible{outline:3px solid #f2c53d;outline-offse
 #site .nota{display:block;margin-top:14px;color:var(--fraca);font-size:15.5px}
 #site .como{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:56px 0}#site h2{font-size:34px;margin-bottom:16px}
 #site ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}#site li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:8px}#site li::before{content:counter(n);font:700 24px/1.05 "Barlow Condensed",sans-serif;color:var(--hl)}#site li b{color:#fff}
+#site .dois{border-top:1px solid var(--linha);padding:56px 0;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}#site .dois p{color:#d9d3c6;max-width:46ch}
 #site .inv{border-top:1px solid var(--linha);padding:56px 0;display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}#site .inv img{width:100%;height:auto;display:block;border-radius:8px}#site .inv p{color:#d9d3c6;max-width:42ch}
 #site footer{border-top:1px solid var(--linha);color:var(--fraca);font-size:15px;padding:22px 0 max(36px,env(safe-area-inset-bottom))}
 #volta{background:none;color:#b9b2a5;margin-top:6px}
 @media(min-width:721px){#site .topo::after{background:linear-gradient(0deg,#12181b 0,#12181b00 38%),linear-gradient(90deg,#12181be8 8%,#12181b00 68%)}}
-@media(max-width:720px){#site .topo{min-height:90vh;min-height:90svh;background-image:url(site/galpao-cel.jpg);background-position:35% 22%}#site .como,#site .inv{grid-template-columns:1fr;gap:40px;padding:44px 0}#site .topo button{width:100%}}
+@media(max-width:720px){#site .topo{min-height:90vh;min-height:90svh;background-image:url(site/galpao-cel.jpg);background-position:35% 22%}#site .como,#site .inv,#site .dois{grid-template-columns:1fr;gap:40px;padding:44px 0}#site .dois{gap:24px}#site .topo button{width:100%}}
 @media(max-height:480px) and (min-width:721px){#site .topo{min-height:100vh;min-height:100svh}#site h1{font-size:84px}#site .topo p{margin:6px 0 14px;font-size:17px}#site .topo .cx{padding-bottom:20px}#site .nota{margin-top:8px}}
 </style>
 </head>
 <body><div id="site" hidden>
 <header class="topo"><div class="cx"><h1>Galpão<i>.</i></h1><p>Um armazém abandonado, um alambique velho e $200 no bolso. Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta.</p><button id="joga">Jogar agora</button><span class="nota">Grátis, no celular e no PC. Versão de teste: peça o código a quem te convidou.</span></div></header>
-<div class="cx"><section class="como"><div><h2>No iPhone</h2><ol><li><span>Abra esta página no <b>Safari</b>.</span></li><li><span>Toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</span></li><li><span>Abra pelo ícone, digite o código e jogue com o celular deitado.</span></li></ol></div>
+<div class="cx"><section class="como"><div><h2>No iPhone</h2><ol><li><span>Abra esta página no <b>Safari</b>.</span></li><li><span>Toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</span></li><li><span>Abra sempre pelo ícone, digite o código e jogue com o celular deitado.</span></li></ol></div>
 <div><h2>No PC</h2><ol><li><span>Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.</span></li><li><span>Clique em <b>Jogar agora</b> e digite o código.</span></li><li><span>Para ter o ícone no PC, clique em <b>Instalar</b><span id="barr"> na barra de endereço</span>. Depois, abra sempre pelo ícone.</span></li></ol><button id="instala" class="leve" hidden>Instalar</button></div></section>
+<section class="dois"><div><h2>O mesmo jogo no celular e no PC</h2><p>O código do convite só é pedido uma vez em cada aparelho. Seu jogo fica salvo onde você joga. Para continuar no outro aparelho, ligue os dois:</p></div>
+<ol><li><span>Onde está seu jogo, toque em <b>Entrar</b> e em <b>Ligar outro aparelho</b>. Aparecem 6 números.</span></li><li><span>No outro, toque em <b>Entrar</b> e em <b>Usar código de outro aparelho</b>.</span></li><li><span>Digite os 6 números. Só não mande eles para ninguém: quem digita joga no seu galpão.</span></li></ol></section>
 <section class="inv"><img src="site/invasao.jpg" width="844" height="390" loading="lazy" alt="Tiroteio dentro de um galpão rival"><div><h2>Invada outros galpões</h2><p>Compre arma, colete e mochila, entre no galpão de um rival ou de um amigo e saia com o que couber antes do tempo acabar.</p></div></section></div>
-<footer><div class="cx">O jogo se atualiza sozinho. Seu progresso fica salvo no aparelho, e com a conta ele vai junto do celular para o PC.</div></footer>
+<footer><div class="cx">O jogo se atualiza sozinho: é só fechar e abrir de novo.</div></footer>
 </div><main>
 <img src="icon-192.png" alt=""><h1>Galpão</h1>
 <div id="dica" hidden>Para jogar em tela cheia: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Digite o código lá, abrindo pelo ícone.</div>
