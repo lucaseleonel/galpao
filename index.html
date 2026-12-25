@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Galpão</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta. No celular e no PC.">
+<meta property="og:title" content="Galpão"><meta property="og:description" content="Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta."><meta property="og:type" content="website"><meta property="og:url" content="https://lucaseleonel.github.io/galpao/"><meta property="og:image" content="https://lucaseleonel.github.io/galpao/site/galpao.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -21,12 +23,42 @@ input,button{width:100%;min-height:50px;border-radius:12px;font:600 17px system-
 input{background:#15191b;border:1px solid #3c464a;color:#efe9dd;text-align:center;margin-bottom:10px}button{border:0;background:#f3d36b;color:#111}
 #barra{height:6px;border-radius:6px;background:#22282b;overflow:hidden}#barra i{display:block;height:100%;width:0;background:#f3d36b}[hidden]{display:none!important}
 #aviso{color:#ff9d92;min-height:1.45em;margin-top:12px}#dica{border:1px solid #30373a;border-radius:14px;padding:14px;margin-bottom:18px;color:#efe9dd}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(site/barlow-400.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(site/barlow-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(site/barlow-condensed-700.woff2) format('woff2')}
+/* site: só para quem ainda não entrou */
+body.site{display:block;place-items:normal;padding:0;background:#12181b;font:17px/1.5 Barlow,system-ui,sans-serif}body.site main{display:none}
+#site{--hl:#f2c53d;--fraca:#b9b7a9;--linha:#2b353a}#site p,#site h1,#site h2{margin:0;color:inherit}
+#site h1,#site h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1}
+#site .cx{width:min(1080px,100% - 40px);margin-inline:auto}
+#site .topo{position:relative;min-height:min(92vh,800px);min-height:min(92svh,800px);display:flex;align-items:flex-end;background:#12181b url(site/galpao.jpg) 50% 40%/cover}
+#site .topo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#12181b 1%,#12181bd0 32%,#12181b00 74%)}
+#site .topo .cx{position:relative;z-index:1;padding-bottom:40px}
+#site h1{font-size:clamp(76px,13vw,148px)}#site h1 i{color:var(--hl);font-style:normal}#site .topo p{max-width:44ch;margin:12px 0 24px;font-size:19px}
+#site button{width:auto;min-height:56px;padding:0 34px;border-radius:10px;background:#efe9dc;color:#12181b;font:600 20px Barlow,sans-serif;cursor:pointer}#site button:hover{background:#fff}
+#site button.leve{background:#232c30;color:#efe9dc;min-height:48px;font-size:17px;padding:0 22px;margin-top:18px}#site button.leve:hover{background:#2f3a3f}
+button:focus-visible,input:focus-visible{outline:3px solid #f2c53d;outline-offset:3px}
+#site .nota{display:block;margin-top:14px;color:var(--fraca);font-size:15.5px}
+#site .como{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:56px 0}#site h2{font-size:34px;margin-bottom:16px}
+#site ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}#site li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:8px}#site li::before{content:counter(n);font:700 24px/1.05 "Barlow Condensed",sans-serif;color:var(--hl)}#site li b{color:#fff}
+#site .inv{border-top:1px solid var(--linha);padding:56px 0;display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}#site .inv img{width:100%;height:auto;display:block;border-radius:8px}#site .inv p{color:#d9d3c6;max-width:42ch}
+#site footer{border-top:1px solid var(--linha);color:var(--fraca);font-size:15px;padding:22px 0 max(36px,env(safe-area-inset-bottom))}
+#volta{background:none;color:#b9b2a5;margin-top:6px}
+@media(min-width:721px){#site .topo::after{background:linear-gradient(0deg,#12181b 0,#12181b00 38%),linear-gradient(90deg,#12181be8 8%,#12181b00 68%)}}
+@media(max-width:720px){#site .topo{min-height:90vh;min-height:90svh;background-image:url(site/galpao-cel.jpg);background-position:35% 22%}#site .como,#site .inv{grid-template-columns:1fr;gap:40px;padding:44px 0}#site .topo button{width:100%}}
+@media(max-height:480px) and (min-width:721px){#site .topo{min-height:100vh;min-height:100svh}#site h1{font-size:84px}#site .topo p{margin:6px 0 14px;font-size:17px}#site .topo .cx{padding-bottom:20px}#site .nota{margin-top:8px}}
 </style>
 </head>
-<body><main>
+<body><div id="site" hidden>
+<header class="topo"><div class="cx"><h1>Galpão<i>.</i></h1><p>Um armazém abandonado, um alambique velho e $200 no bolso. Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta.</p><button id="joga">Jogar agora</button><span class="nota">Grátis, no celular e no PC. Versão de teste: peça o código a quem te convidou.</span></div></header>
+<div class="cx"><section class="como"><div><h2>No iPhone</h2><ol><li><span>Abra esta página no <b>Safari</b>.</span></li><li><span>Toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</span></li><li><span>Abra pelo ícone, digite o código e jogue com o celular deitado.</span></li></ol></div>
+<div><h2>No PC</h2><ol><li><span>Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.</span></li><li><span>Clique em <b>Jogar agora</b> e digite o código.</span></li><li><span>Para ter o ícone no PC, clique em <b>Instalar</b><span id="barr"> na barra de endereço</span>.</span></li></ol><button id="instala" class="leve" hidden>Instalar</button></div></section>
+<section class="inv"><img src="site/invasao.jpg" width="844" height="390" loading="lazy" alt="Tiroteio dentro de um galpão rival"><div><h2>Invada outros galpões</h2><p>Compre arma, colete e mochila, entre no galpão de um rival ou de um amigo e saia com o que couber antes do tempo acabar.</p></div></section></div>
+<footer><div class="cx">O jogo se atualiza sozinho. Seu progresso fica salvo no aparelho, e com a conta ele vai junto do celular para o PC.</div></footer>
+</div><main>
 <img src="icon-192.png" alt=""><h1>Galpão</h1>
 <div id="dica" hidden>Para jogar em tela cheia: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Digite o código lá, abrindo pelo ícone.</div>
-<form id="f" hidden><p>Versão de teste. Digite o código.</p><input id="c" aria-label="Código" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Entrar</button></form>
+<form id="f" hidden><p>Versão de teste. Digite o código.</p><input id="c" aria-label="Código" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Entrar</button><button type="button" id="volta" hidden>Voltar</button></form>
 <div id="carga" hidden><p id="txt">Abrindo…</p><div id="barra"><i></i></div></div>
 <p id="aviso" role="alert"></p>
 </main>
@@ -58,7 +90,11 @@ $('#f').onsubmit=e=>{e.preventDefault();const c=limpa($('#c').value);if(c)entra(
 const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!app&&/iPhone|iPad|Android/.test(navigator.userAgent))$('#dica').hidden=false;
-if(le())entra(le());else pede();
+const site=v=>{$('#site').hidden=!v;document.body.classList.toggle('site',v);scrollTo(0,0)};
+$('#joga').onclick=()=>{site(false);$('#volta').hidden=false;pede();$('#c').focus()};$('#volta').onclick=()=>site(true);
+let ins=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ins=e;if(!/iPhone|iPad|Android/.test(navigator.userAgent)){$('#instala').hidden=false;$('#barr').hidden=true}});addEventListener('appinstalled',()=>{$('#instala').hidden=true});
+$('#instala').onclick=async()=>{if(!ins)return;const q=ins;ins=null;$('#instala').hidden=true;try{await q.prompt()}catch(e){}};
+if(le())entra(le());else if(app)pede();else site(true);
 }
 </script>
 </body></html>
