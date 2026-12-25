@@ -73,21 +73,25 @@ const le=()=>{try{return localStorage.getItem('galpao-codigo')||''}catch(e){retu
 const pede=t=>{$('#carga').hidden=true;$('#f').hidden=false;$('#aviso').textContent=t||''};
 // pega o arquivo guardado no aparelho; se não tiver, baixa mostrando o progresso e guarda
 async function pega(nome,tam,anda){let cx=null;try{cx=await caches.open(GUARDA);const r=await cx.match(nome);if(r){const b=await r.arrayBuffer();if(b.byteLength===tam){anda(tam);return b}}}catch(e){}
- const r=await fetch(nome);if(!r.ok)throw new Error('rede');const l=r.body.getReader(),u=new Uint8Array(tam);let n=0;for(;;){const{done,value}=await l.read();if(done)break;if(n+value.length>tam)throw new Error('rede');u.set(value,n);n+=value.length;anda(n)}
+ if(tam>5e6)grande=true;baixou=true;const r=await fetch(nome);if(!r.ok)throw new Error('rede');const l=r.body.getReader(),u=new Uint8Array(tam);let n=0;for(;;){const{done,value}=await l.read();if(done)break;if(n+value.length>tam)throw new Error('rede');u.set(value,n);n+=value.length;anda(n)}
  if(n!==tam)throw new Error('rede');
  if(cx)try{await cx.put(nome,new Response(u.slice()));for(const k of await cx.keys()){const a=k.url.split('/').pop();if(a.endsWith('.bin')&&a!==nome&&a.split('-')[0]===nome.split('-')[0])await cx.delete(k)}}catch(e){}
  return u.buffer}
 async function abre(b,chave){const u=new Uint8Array(b);let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},chave,u.subarray(12))}catch(e){throw new Error('codigo')}
  const d=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new DataView(d).getUint32(0,true),ix=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n))),o={};
  for(const k in ix)o[k]=new Uint8Array(d,4+n+ix[k][0],ix[k][1]);return o}
-let indo=false;
+// PC de verdade (mouse) recebe a versão completa; celular e tablet, a leve
+const PC=matchMedia('(pointer:fine)').matches&&!/iPhone|iPad|Android/.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+let indo=false,baixou=false,grande=false;
 async function entra(cod){if(indo)return;indo=true;$('#f').hidden=true;$('#dica').hidden=$('#pronto').hidden=true;$('#carga').hidden=false;$('#aviso').textContent='';
- try{const v=await(await fetch('versao.json')).json(),tot=v.jogo[1]+(v.dados?v.dados[1]:0),barra=n=>{$('#barra i').style.width=100*n/tot+'%';$('#txt').textContent=n<tot?'Baixando… '+Math.round(100*n/tot)+'%':'Abrindo…'};
+ try{const v=await(await fetch('versao.json')).json(),pc=PC&&v.pc,vj=pc?v.pc.jogo:v.jogo,vd=pc?v.pc.dados:v.dados?[v.dados]:[],tot=vj[1]+vd.reduce((a,d)=>a+d[1],0);let foi=0;const barra=n=>{n+=foi;$('#barra i').style.width=100*n/tot+'%';$('#txt').textContent=n<tot&&baixou?'Baixando… '+Math.floor(100*n/tot)+'%'+(pc&&grande?' de '+Math.round(tot/1e6)+' MB. Só na primeira vez.':''):'Abrindo…'};
   const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(cod),'PBKDF2',false,['deriveKey']);
   const chave=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(v.sal),c=>c.charCodeAt(0)),iterations:v.voltas},m,{name:'AES-GCM',length:256},false,['decrypt']);
-  const j=await abre(await pega(v.jogo[0],v.jogo[1],barra),chave);poe(cod);
-  const d=v.dados?await abre(await pega(v.dados[0],v.dados[1],n=>barra(v.jogo[1]+n)),chave):{},u={};
-  for(const k in d)u[k]=URL.createObjectURL(new Blob([d[k]],{type:k.endsWith('.json')?'application/json':k.endsWith('.png')?'image/png':'image/jpeg'}));
+  const j=await abre(await pega(vj[0],vj[1],barra),chave);poe(cod);foi=vj[1];
+  const u={};
+  for(const p of vd){const d=await abre(await pega(p[0],p[1],barra),chave);foi+=p[1];for(const k in d)u[k]=URL.createObjectURL(new Blob([d[k]],{type:k.endsWith('.json')?'application/json':k.endsWith('.png')?'image/png':'image/jpeg'}))}
+  // quem abriu no PC a versão leve: esquece o gráfico que ela tinha baixado sozinha ou só podia escolher
+  if(pc)try{if(!localStorage.getItem('galpao-pc')){localStorage.removeItem('galpao-visual');localStorage.setItem('galpao-pc','1')}}catch(e){}
   window.ARQ=k=>u[k]||k;const h=new TextDecoder().decode(j['index.html']);document.activeElement&&document.activeElement.blur();document.open();document.write(h);document.close();
  }catch(e){indo=false;if(e.message==='codigo'){poe('');pede('Código errado. Tente de novo.')}else if(!window.DecompressionStream||!window.crypto||!crypto.subtle)pede('Este aparelho precisa ser atualizado (iOS 16.4 ou mais novo).');else{pede('Não consegui baixar. Veja a internet e tente de novo.');$('#c').value=cod}}}
 $('#f').onsubmit=e=>{e.preventDefault();const c=limpa($('#c').value);if(c)entra(c)};
