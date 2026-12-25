@@ -67,6 +67,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #f2c53d;outline-offse
 <p id="aviso" role="alert"></p>
 </main>
 <script>
+// site dos outros mostrando o jogo dentro dele: não abre, só dá o link do verdadeiro
+if(window.top!==window.self){document.body.innerHTML='<p style="font:20px sans-serif;color:#fff;text-align:center;padding:20vh 20px">Este não é o site do Galpão.<br><br><a style="color:#f3d36b" target="_blank" rel="noopener" href="https://lucaseleonel.github.io/galpao/">Abrir o verdadeiro</a></p>';throw new Error('dentro de outro site')}
 {
 const $=s=>document.querySelector(s),GUARDA='galpao-app',limpa=t=>t.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
 const le=()=>{try{return localStorage.getItem('galpao-codigo')||''}catch(e){return ''}},poe=c=>{try{c?localStorage.setItem('galpao-codigo',c):localStorage.removeItem('galpao-codigo')}catch(e){}};
