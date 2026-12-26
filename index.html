@@ -77,7 +77,7 @@ const pede=t=>{$('#carga').hidden=true;$('#f').hidden=false;$('#aviso').textCont
 async function pega(nome,tam,anda){let cx=null;try{cx=await caches.open(GUARDA);const r=await cx.match(nome);if(r){const b=await r.arrayBuffer();if(b.byteLength===tam){anda(tam);return b}}}catch(e){}
  if(tam>5e6)grande=true;baixou=true;const r=await fetch(nome);if(!r.ok)throw new Error('rede');const l=r.body.getReader(),u=new Uint8Array(tam);let n=0;for(;;){const{done,value}=await l.read();if(done)break;if(n+value.length>tam)throw new Error('rede');u.set(value,n);n+=value.length;anda(n)}
  if(n!==tam)throw new Error('rede');
- if(cx)try{await cx.put(nome,new Response(u.slice()));for(const k of await cx.keys()){const a=k.url.split('/').pop();if(a.endsWith('.bin')&&a!==nome&&a.split('-')[0]===nome.split('-')[0])await cx.delete(k)}}catch(e){}
+ if(cx)try{await cx.put(nome,new Response(u.slice()))}catch(e){}
  return u.buffer}
 async function abre(b,chave){const u=new Uint8Array(b);let p;try{p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},chave,u.subarray(12))}catch(e){throw new Error('codigo')}
  const d=await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new DataView(d).getUint32(0,true),ix=JSON.parse(new TextDecoder().decode(new Uint8Array(d,4,n))),o={};
@@ -85,17 +85,22 @@ async function abre(b,chave){const u=new Uint8Array(b);let p;try{p=await crypto.
 // PC de verdade (mouse) recebe a versão completa, que ocupa uns 4 GB de memória; celular, tablet e PC com menos de 8 GB, a leve
 const PC=!(navigator.deviceMemory<8)&&matchMedia('(pointer:fine)').matches&&!/iPhone|iPad|Android/.test(navigator.userAgent)&&!(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
 let indo=false,baixou=false,grande=false;
-async function entra(cod){if(indo)return;indo=true;$('#f').hidden=true;$('#dica').hidden=$('#pronto').hidden=true;$('#carga').hidden=false;$('#aviso').textContent='';
- try{const v=await(await fetch('versao.json')).json(),pc=PC&&v.pc,vj=pc?v.pc.jogo:v.jogo,vd=pc?v.pc.dados:v.dados?[v.dados]:[],tot=vj[1]+vd.reduce((a,d)=>a+d[1],0);let foi=0;const barra=n=>{n+=foi;$('#barra i').style.width=100*n/tot+'%';$('#txt').textContent=n<tot&&baixou?'Baixando… '+Math.floor(100*n/tot)+'%'+(pc&&grande?' de '+Math.round(tot/1e6)+' MB. Só na primeira vez.':''):'Abrindo…'};
+// arquivo guardado que estragou no aparelho: joga fora e baixa de novo, em vez de dizer que o código está errado
+async function pegaAbre(a,chave,anda,certo){const antes=baixou;baixou=false;const b=await pega(a[0],a[1],anda),veio=baixou;baixou=baixou||antes;try{return await abre(b,chave)}catch(e){if(veio||!certo)throw e;try{await(await caches.open(GUARDA)).delete(a[0])}catch(x){}return abre(await pega(a[0],a[1],anda),chave)}}
+// os pacotes da versão velha só saem do aparelho depois que a nova abriu inteira
+const ULT='galpao-versao',arruma=async(v,usa)=>{try{localStorage.setItem(ULT,JSON.stringify(v));const cx=await caches.open(GUARDA);for(const k of await cx.keys()){const a=k.url.split('/').pop();if(a.endsWith('.bin')&&!usa.includes(a))await cx.delete(k)}}catch(e){}};
+async function entra(cod,velha){if(indo)return;indo=true;$('#f').hidden=true;$('#dica').hidden=$('#pronto').hidden=true;$('#carga').hidden=false;$('#aviso').textContent='';
+ try{const v=velha||await(await fetch('versao.json')).json(),pc=PC&&v.pc,vj=pc?v.pc.jogo:v.jogo,vd=pc?v.pc.dados:v.dados?[v.dados]:[],tot=vj[1]+vd.reduce((a,d)=>a+d[1],0);let foi=0;const barra=n=>{n+=foi;$('#barra i').style.width=100*n/tot+'%';$('#txt').textContent=n<tot&&baixou?'Baixando… '+Math.floor(100*n/tot)+'%'+(pc&&grande?' de '+Math.round(tot/1e6)+' MB. Só na primeira vez.':''):'Abrindo…'};
   const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(cod),'PBKDF2',false,['deriveKey']);
   const chave=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(v.sal),c=>c.charCodeAt(0)),iterations:v.voltas},m,{name:'AES-GCM',length:256},false,['decrypt']);
-  const j=await abre(await pega(vj[0],vj[1],barra),chave);poe(cod);foi=vj[1];
+  const j=await pegaAbre(vj,chave,barra,le()===cod);poe(cod);foi=vj[1];
   const u={};
-  for(const p of vd){const d=await abre(await pega(p[0],p[1],barra),chave);foi+=p[1];for(const k in d)u[k]=URL.createObjectURL(new Blob([d[k]],{type:k.endsWith('.json')?'application/json':k.endsWith('.png')?'image/png':'image/jpeg'}))}
+  for(const p of vd){const d=await pegaAbre(p,chave,barra,true);foi+=p[1];for(const k in d)u[k]=URL.createObjectURL(new Blob([d[k]],{type:k.endsWith('.json')?'application/json':k.endsWith('.png')?'image/png':'image/jpeg'}))}
   // quem abriu no PC a versão leve: esquece o gráfico que ela tinha baixado sozinha ou só podia escolher
   if(pc)try{if(!localStorage.getItem('galpao-pc')){localStorage.removeItem('galpao-visual');localStorage.setItem('galpao-pc','1')}}catch(e){}
+  await arruma(v,[vj,...vd].map(a=>a[0]));
   window.ARQ=k=>u[k]||k;const h=new TextDecoder().decode(j['index.html']);document.activeElement&&document.activeElement.blur();document.open();document.write(h);document.close();
- }catch(e){indo=false;if(e.message==='codigo'){poe('');pede('Código errado. Tente de novo.')}else if(!window.DecompressionStream||!window.crypto||!crypto.subtle)pede('Este aparelho precisa ser atualizado (iOS 16.4 ou mais novo).');else{pede('Não consegui baixar. Veja a internet e tente de novo.');$('#c').value=cod}}}
+ }catch(e){indo=false;/* a internet caiu no meio da atualização: abre a versão que já estava guardada */if(e.message!=='codigo'&&!velha){let u=null;try{u=JSON.parse(localStorage.getItem(ULT));const cx=await caches.open(GUARDA),p=PC&&u.pc?[u.pc.jogo,...u.pc.dados]:[u.jogo,u.dados];for(const a of p)if(!await cx.match(a[0]))u=null}catch(x){u=null}if(u)return entra(cod,u)}if(e.message==='codigo'){poe('');pede('Código errado. Tente de novo.')}else if(!window.DecompressionStream||!window.crypto||!crypto.subtle)pede('Este aparelho precisa ser atualizado (iOS 16.4 ou mais novo).');else{pede('Não consegui baixar. Veja a internet e tente de novo.');$('#c').value=cod}}}
 $('#f').onsubmit=e=>{e.preventDefault();const c=limpa($('#c').value);if(c)entra(c)};
 const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
