@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Galpão</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta. No celular e no PC.">
+<meta name="description" content="Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta. No celular, no tablet e no PC.">
 <meta property="og:title" content="Galpão"><meta property="og:description" content="Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta."><meta property="og:type" content="website"><meta property="og:url" content="https://lucaseleonel.github.io/galpao/"><meta property="og:image" content="https://lucaseleonel.github.io/galpao/site/galpao.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -27,11 +27,12 @@ input{background:#15191b;border:1px solid #3c464a;color:#efe9dd;text-align:cente
 @font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(site/barlow-600.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(site/barlow-condensed-700.woff2) format('woff2')}
 /* site: só para quem ainda não entrou */
+#fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s;pointer-events:none}#fundo.on{opacity:1}
 body.site{display:block;place-items:normal;padding:0;background:#12181b;font:17px/1.5 Barlow,system-ui,sans-serif}body.site main{display:none}
 #site{--hl:#f2c53d;--fraca:#b9b7a9;--linha:#2b353a}#site p,#site h1,#site h2{margin:0;color:inherit}
 #site h1,#site h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1}
 #site .cx{width:min(1080px,100% - 40px);margin-inline:auto}
-#site .topo{position:relative;min-height:min(92vh,800px);min-height:min(92svh,800px);display:flex;align-items:flex-end;background:#12181b url(site/galpao.jpg) 50% 40%/cover}
+#site .topo{position:relative;min-height:min(92vh,800px);min-height:min(92svh,800px);display:flex;align-items:flex-end;background:#12181b url(site/fundo.jpg) 50% 50%/cover}
 #site .topo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#12181b 1%,#12181bd0 32%,#12181b00 74%)}
 #site .topo .cx{position:relative;z-index:1;padding-bottom:40px}
 #site h1{font-size:clamp(76px,13vw,148px)}#site h1 i{color:var(--hl);font-style:normal}#site .topo p{max-width:44ch;margin:12px 0 24px;font-size:19px}
@@ -39,27 +40,33 @@ body.site{display:block;place-items:normal;padding:0;background:#12181b;font:17p
 #site button.leve{background:#232c30;color:#efe9dc;min-height:48px;font-size:17px;padding:0 22px;margin-top:18px}#site button.leve:hover{background:#2f3a3f}
 button:focus-visible,input:focus-visible{outline:3px solid #f2c53d;outline-offset:3px}
 #site .nota{display:block;margin-top:14px;color:var(--fraca);font-size:15.5px}
-#site .como{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:56px 0}#site h2{font-size:34px;margin-bottom:16px}
+#site .como{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding:56px 0}#site h2{font-size:34px;margin-bottom:16px}
 #site ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px}#site li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:8px}#site li::before{content:counter(n);font:700 24px/1.05 "Barlow Condensed",sans-serif;color:var(--hl)}#site li b{color:#fff}
 #site .dois{border-top:1px solid var(--linha);padding:56px 0;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}#site .dois p{color:#d9d3c6;max-width:46ch}
 #site .inv{border-top:1px solid var(--linha);padding:56px 0;display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}#site .inv img{width:100%;height:auto;display:block;border-radius:8px}#site .inv p{color:#d9d3c6;max-width:42ch}
 #site footer{border-top:1px solid var(--linha);color:var(--fraca);font-size:15px;padding:22px 0 max(36px,env(safe-area-inset-bottom))}
-#volta{background:none;color:#b9b2a5;margin-top:6px}
+#site #ling{position:absolute;z-index:2;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:44px;height:44px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}#ling svg{width:27px;height:18px;border-radius:3px;display:block;box-shadow:0 0 0 1px #0006,0 1px 4px #0008}
+#volta,.calmo{background:none!important;color:#b9b2a5!important;margin-top:6px}
+#mudou h2{font-size:26px;line-height:1.1;margin:18px 0 6px}#mudou ol{text-align:left;margin:12px 0;padding-left:22px;display:grid;gap:8px}#mudou p,#traz p{margin:12px 0}@media(max-height:520px){body:has(#mudou:not([hidden])) main>img,body:has(#mudou:not([hidden])) main>h1{display:none}#mudou h2{margin-top:0}}
 @media(min-width:721px){#site .topo::after{background:linear-gradient(0deg,#12181b 0,#12181b00 38%),linear-gradient(90deg,#12181be8 8%,#12181b00 68%)}}
-@media(max-width:720px){#site .topo{min-height:90vh;min-height:90svh;background-image:url(site/galpao-cel.jpg);background-position:35% 22%}#site .como,#site .inv,#site .dois{grid-template-columns:1fr;gap:40px;padding:44px 0}#site .dois{gap:24px}#site .topo button{width:100%}}
+@media(max-width:720px){#site .topo{min-height:90vh;min-height:90svh;background-image:url(site/fundo-cel.jpg);background-position:50% 50%}#site .como,#site .inv,#site .dois{grid-template-columns:1fr;gap:40px;padding:44px 0}#site .dois{gap:24px}#site .topo button{width:100%}}
 @media(max-height:480px) and (min-width:721px){#site .topo{min-height:100vh;min-height:100svh}#site h1{font-size:84px}#site .topo p{margin:6px 0 14px;font-size:17px}#site .topo .cx{padding-bottom:20px}#site .nota{margin-top:8px}}
 </style>
 </head>
 <body><div id="site" hidden>
-<header class="topo"><div class="cx"><h1>Galpão<i>.</i></h1><p>Um armazém abandonado, um alambique velho e $200 no bolso. Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta.</p><button id="joga">Jogar agora</button><span class="nota">Grátis, no celular e no PC. Versão de teste: peça o código a quem te convidou.</span></div></header>
-<div class="cx"><section class="como"><div><h2>No iPhone</h2><ol><li><span>Abra esta página no <b>Safari</b>.</span></li><li><span>Toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</span></li><li><span>Abra sempre pelo ícone, digite o código e jogue com o celular deitado.</span></li></ol></div>
-<div><h2>No PC</h2><ol><li><span>Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.</span></li><li><span>Clique em <b>Jogar agora</b> e digite o código.</span></li><li><span>Para ter o ícone no PC, clique em <b>Instalar</b><span id="barr"> na barra de endereço</span>. Depois, abra sempre pelo ícone.</span></li></ol><button id="instala" class="leve" hidden>Instalar</button></div></section>
-<section class="dois"><div><h2>O mesmo jogo no celular e no PC</h2><p>O código do convite só é pedido uma vez em cada aparelho. Seu jogo fica salvo onde você joga. Para continuar no outro aparelho, ligue os dois:</p></div>
+<header class="topo"><video id="fundo" muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video><button id="ling"></button><div class="cx"><h1>Galpão<i>.</i></h1><p>Um armazém abandonado, um alambique velho e $200 no bolso. Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta.</p><button id="joga">Jogar agora</button><span class="nota">Grátis, no celular, no tablet e no PC. Versão de teste: peça o código a quem te convidou.</span></div></header>
+<div class="cx"><section class="como"><div><h2>iPhone e iPad</h2><ol><li><span>Abra esta página no <b>Safari</b>.</span></li><li><span>Toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</span></li><li><span>Abra sempre pelo ícone, digite o código e jogue com a tela deitada.</span></li></ol></div>
+<div id="andr"><h2>Android</h2><ol><li><span>Abra esta página no <b>Chrome</b>.</span></li><li><span>Toque no menu <b>⋮</b> e em <b>Instalar</b> ou <b>Adicionar à tela inicial</b>.</span></li><li><span>Abra sempre pelo ícone, digite o código e jogue com a tela deitada.</span></li></ol></div>
+<div><h2>PC</h2><ol><li><span>Abra esta página no <b>Chrome</b> ou no <b>Edge</b>.</span></li><li><span>Clique em <b>Jogar agora</b> e digite o código.</span></li><li><span>Para ter o ícone no PC, clique em <b>Instalar</b><span id="barr"> na barra de endereço</span>. Depois, abra sempre pelo ícone.</span></li></ol><button id="instala" class="leve" hidden>Instalar</button></div></section>
+<section class="dois"><div><h2>O mesmo jogo em todos os aparelhos</h2><p>O código do convite só é pedido uma vez em cada aparelho. Seu jogo fica salvo onde você joga. Para continuar no outro aparelho, ligue os dois:</p></div>
 <ol><li><span>Onde está seu jogo, toque em <b>Entrar</b> e em <b>Ligar outro aparelho</b>. Aparecem 6 números.</span></li><li><span>No outro, toque em <b>Entrar</b> e em <b>Usar código de outro aparelho</b>.</span></li><li><span>Digite os 6 números. Só não mande eles para ninguém: quem digita joga no seu galpão.</span></li></ol></section>
 <section class="inv"><img src="site/invasao.jpg" width="844" height="390" loading="lazy" alt="Tiroteio dentro de um galpão rival"><div><h2>Invada outros galpões</h2><p>Compre arma, colete e mochila, entre no galpão de um rival ou de um amigo e saia com o que couber antes do tempo acabar.</p></div></section></div>
 <footer><div class="cx">O jogo se atualiza sozinho: é só fechar e abrir de novo. <a href="privacidade.html" style="color:inherit">Privacidade</a></div></footer>
 </div><main>
 <img src="icon-192.png" alt=""><h1>Galpão</h1>
+<div id="mudou" hidden><h2>O Galpão mudou de endereço</h2><div id="leva"><p>Seu jogo salvo vai junto.</p><button id="ir">Ir e levar meu jogo</button></div>
+<div id="passos" hidden><ol><li><span>Abra <b id="novo"></b> no Safari e adicione à Tela de Início.</span></li><li><span>Aqui, abra o jogo, toque em <b>Entrar</b> (ou <b>Conta</b>) e em <b>Ligar outro aparelho</b>. Aparecem 6 números.</span></li><li><span>No ícone novo, toque em <b>Entrar</b>, em <b>Usar código de outro aparelho</b> e digite os 6 números.</span></li></ol><button id="copia">Copiar endereço novo</button></div><button id="fica" class="calmo">Abrir o jogo aqui</button></div>
+<div id="traz" hidden><p>Você veio do endereço antigo do Galpão? Dá para trazer o jogo que estava lá.</p><button id="sim">Trazer meu jogo</button><button id="nao" class="calmo">Não</button></div>
 <div id="dica" hidden>Para jogar em tela cheia: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Digite o código lá, abrindo pelo ícone.</div>
 <div id="pronto" hidden><b>Galpão instalado!</b><br>Da próxima vez, abra pelo ícone dele<span id="onde">, na área de trabalho ou no menu Iniciar</span>.</div>
 <form id="f" hidden><p>Versão de teste. Digite o código. Ele só é pedido uma vez.</p><input id="c" aria-label="Código" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button>Entrar</button><button type="button" id="volta" hidden>Voltar</button></form>
@@ -70,6 +77,63 @@ button:focus-visible,input:focus-visible{outline:3px solid #f2c53d;outline-offse
 // site dos outros mostrando o jogo dentro dele: não abre, só dá o link do verdadeiro
 if(window.top!==window.self){document.body.innerHTML='<p style="font:20px sans-serif;color:#fff;text-align:center;padding:20vh 20px">Este não é o site do Galpão.<br><br><a style="color:#f3d36b" target="_blank" rel="noopener" href="https://lucaseleonel.github.io/galpao/">Abrir o verdadeiro</a></p>';throw new Error('dentro de outro site')}
 {
+// idioma: vale o que a pessoa escolheu; quem já joga continua em português; quem chega agora vê o do aparelho
+const EN={
+"Um armazém abandonado, um alambique velho e $200 no bolso. Monte a produção, venda por fora e lave o dinheiro antes que a polícia bata na porta.": "An abandoned warehouse, an old still and $200 in your pocket. Set up production, sell on the side and launder the money before the police knock on the door.",
+"Mudar idioma": "Change language",
+"Abra esta página no <b>Chrome<\/b>.": "Open this page in <b>Chrome<\/b>.",
+"Toque no menu <b>⋮<\/b> e em <b>Instalar<\/b> ou <b>Adicionar à tela inicial<\/b>.": "Tap the <b>⋮<\/b> menu and then <b>Install<\/b> or <b>Add to Home screen<\/b>.",
+"Para jogar em tela cheia: toque no menu <b>⋮<\/b> e depois em <b>Instalar<\/b> ou <b>Adicionar à tela inicial<\/b>. Digite o código lá, abrindo pelo ícone.": "To play full screen: tap the <b>⋮<\/b> menu and then <b>Install<\/b> or <b>Add to Home screen<\/b>. Type the code there, opening it from the icon.",
+"Jogar agora": "Play now",
+"Grátis, no celular, no tablet e no PC. Versão de teste: peça o código a quem te convidou.": "Free, on phone, tablet and PC. Test version: ask whoever invited you for the code.",
+"iPhone e iPad": "iPhone and iPad",
+"Abra esta página no <b>Safari<\/b>.": "Open this page in <b>Safari<\/b>.",
+"Toque em <b>Compartilhar<\/b> e em <b>Adicionar à Tela de Início<\/b>.": "Tap <b>Share<\/b> and then <b>Add to Home Screen<\/b>.",
+"Abra sempre pelo ícone, digite o código e jogue com a tela deitada.": "Always open it from the icon, type the code and play with the screen sideways.",
+"PC": "PC",
+"Abra esta página no <b>Chrome<\/b> ou no <b>Edge<\/b>.": "Open this page in <b>Chrome<\/b> or <b>Edge<\/b>.",
+"Clique em <b>Jogar agora<\/b> e digite o código.": "Click <b>Play now<\/b> and type the code.",
+"Para ter o ícone no PC, clique em <b>Instalar<\/b><span id=\"barr\"> na barra de endereço<\/span>. Depois, abra sempre pelo ícone.": "To get the icon on your PC, click <b>Install<\/b><span id=\"barr\"> in the address bar<\/span>. After that, always open it from the icon.",
+"Instalar": "Install",
+"O mesmo jogo em todos os aparelhos": "The same game on all your devices",
+"O código do convite só é pedido uma vez em cada aparelho. Seu jogo fica salvo onde você joga. Para continuar no outro aparelho, ligue os dois:": "The invite code is only asked once on each device. Your game is saved where you play. To carry on with it on another device, link the two:",
+"Onde está seu jogo, toque em <b>Entrar<\/b> e em <b>Ligar outro aparelho<\/b>. Aparecem 6 números.": "On the one with your game, tap <b>Sign in<\/b> and then <b>Link another device<\/b>. 6 digits appear.",
+"No outro, toque em <b>Entrar<\/b> e em <b>Usar código de outro aparelho<\/b>.": "On the other one, tap <b>Sign in<\/b> and then <b>Use a code from another device<\/b>.",
+"Digite os 6 números. Só não mande eles para ninguém: quem digita joga no seu galpão.": "Type the 6 digits. Just don't send them to anyone: whoever types them plays in your warehouse.",
+"Invada outros galpões": "Raid other warehouses",
+"Compre arma, colete e mochila, entre no galpão de um rival ou de um amigo e saia com o que couber antes do tempo acabar.": "Buy a gun, a vest and a bag, break into a rival's or a friend's warehouse and get out with whatever fits before time runs out.",
+"O jogo se atualiza sozinho: é só fechar e abrir de novo. <a href=\"privacidade.html\" style=\"color:inherit\">Privacidade<\/a>": "The game updates itself: just close it and open it again. <a href=\"privacidade.html\" style=\"color:inherit\">Privacy<\/a>",
+"O Galpão mudou de endereço": "Galpão has moved",
+"Seu jogo salvo vai junto.": "Your saved game comes along.",
+"Ir e levar meu jogo": "Go and take my game",
+"Abra <b id=\"novo\"><\/b> no Safari e adicione à Tela de Início.": "Open <b id=\"novo\"><\/b> in Safari and add it to your Home Screen.",
+"Aqui, abra o jogo, toque em <b>Entrar<\/b> (ou <b>Conta<\/b>) e em <b>Ligar outro aparelho<\/b>. Aparecem 6 números.": "Here, open the game, tap <b>Sign in<\/b> (or <b>Account<\/b>) and then <b>Link another device<\/b>. 6 digits appear.",
+"No ícone novo, toque em <b>Entrar<\/b>, em <b>Usar código de outro aparelho<\/b> e digite os 6 números.": "On the new icon, tap <b>Sign in<\/b>, then <b>Use a code from another device<\/b> and type the 6 digits.",
+"Copiar endereço novo": "Copy new address",
+"Abrir o jogo aqui": "Open the game here",
+"Você veio do endereço antigo do Galpão? Dá para trazer o jogo que estava lá.": "Did you come from the old Galpão address? You can bring the game you had there.",
+"Trazer meu jogo": "Bring my game",
+"Não": "No",
+"Para jogar em tela cheia: toque em <b>Compartilhar<\/b> e depois em <b>Adicionar à Tela de Início<\/b>. Digite o código lá, abrindo pelo ícone.": "To play full screen: tap <b>Share<\/b> and then <b>Add to Home Screen<\/b>. Type the code there, opening it from the icon.",
+"<b>Galpão instalado!<\/b><br>Da próxima vez, abra pelo ícone dele<span id=\"onde\">, na área de trabalho ou no menu Iniciar<\/span>.": "<b>Galpão installed!<\/b><br>Next time, open it from its icon<span id=\"onde\">, on the desktop or in the Start menu<\/span>.",
+"Versão de teste. Digite o código. Ele só é pedido uma vez.": "Test version. Type the code. It is only asked once.",
+"Entrar": "Enter",
+"Voltar": "Back",
+"Abrindo…": "Opening…",
+"Baixando… ": "Downloading… ",
+" de ": " of ",
+" MB. Só na primeira vez.": " MB. Only the first time.",
+"Código errado. Tente de novo.": "Wrong code. Try again.",
+"Este aparelho precisa ser atualizado (iOS 16.4 ou mais novo).": "This device needs an update (iOS 16.4 or newer).",
+"Não consegui baixar. Veja a internet e tente de novo.": "Could not download. Check your internet and try again.",
+"Copiado": "Copied",
+"Este endereço já tem um jogo, e ele não foi trocado. Para trazer o antigo, use Ligar outro aparelho.": "This address already has a game, and it was not replaced. To bring the old one, use Link another device.",
+"O jogo antigo não veio. Volte ao endereço antigo e tente de novo.": "The old game did not come through. Go back to the old address and try again."
+};
+let LING='pt';try{LING=localStorage.getItem('galpao-lingua')||'';if(LING!=='pt'&&LING!=='en'){let joga=!!localStorage.getItem('galpao-codigo');for(let i=0;i<localStorage.length;i++)if(/^galpao-(save|conta)/.test(localStorage.key(i)))joga=true;const vem=location.hash.startsWith('#mudei=');LING=joga||vem||/^pt/i.test(navigator.language||'')?'pt':'en';if(!vem)localStorage.setItem('galpao-lingua',LING)}}catch(e){LING='pt'}
+const t=x=>LING==='en'&&EN[x]||x,lingua=()=>{try{return localStorage.getItem('galpao-lingua')||LING}catch(e){return LING}}; // o jogo trazido do endereço antigo traz a língua junto
+if(LING==='en'){document.documentElement.lang='en';for(const e of document.querySelectorAll('h2,p,button,li>span,.nota,#dica,#pronto,footer .cx')){const x=EN[e.innerHTML.trim()];if(x)e.innerHTML=x}document.querySelector('#c').setAttribute('aria-label','Code');document.querySelector('.inv img').alt='Shootout inside a rival warehouse'}
+{const b=document.querySelector('#ling'),outra=LING==='pt'?'en':'pt';b.innerHTML=LING==='pt'?'<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v20H0z"/><path fill="#fedf00" d="M15 2.4 27.2 10 15 17.6 2.8 10z"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path fill="none" stroke="#fff" stroke-width=".8" d="M10.9 9.1q4.4-.8 8 2.5"/></svg>':'<svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#ce1124" d="M13 0h4v8h13v4H17v8h-4v-8H0V8h13z"/></svg>';b.title=t('Mudar idioma');b.setAttribute('aria-label',b.title);b.onclick=()=>{try{localStorage.setItem('galpao-lingua',outra)}catch(e){return}location.reload()}}
 const $=s=>document.querySelector(s),GUARDA='galpao-app',limpa=t=>t.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
 const le=()=>{try{return localStorage.getItem('galpao-codigo')||''}catch(e){return ''}},poe=c=>{try{c?localStorage.setItem('galpao-codigo',c):localStorage.removeItem('galpao-codigo')}catch(e){}};
 const pede=t=>{$('#carga').hidden=true;$('#f').hidden=false;$('#aviso').textContent=t||''};
@@ -90,7 +154,7 @@ async function pegaAbre(a,chave,anda,certo){const antes=baixou;baixou=false;cons
 // os pacotes da versão velha só saem do aparelho depois que a nova abriu inteira
 const ULT='galpao-versao',arruma=async(v,usa)=>{try{localStorage.setItem(ULT,JSON.stringify(v));const cx=await caches.open(GUARDA);for(const k of await cx.keys()){const a=k.url.split('/').pop();if(a.endsWith('.bin')&&!usa.includes(a))await cx.delete(k)}}catch(e){}};
 async function entra(cod,velha){if(indo)return;indo=true;$('#f').hidden=true;$('#dica').hidden=$('#pronto').hidden=true;$('#carga').hidden=false;$('#aviso').textContent='';
- try{const v=velha||await(await fetch('versao.json')).json(),pc=PC&&v.pc,vj=pc?v.pc.jogo:v.jogo,vd=pc?v.pc.dados:v.dados?[v.dados]:[],tot=vj[1]+vd.reduce((a,d)=>a+d[1],0);let foi=0;const barra=n=>{n+=foi;$('#barra i').style.width=100*n/tot+'%';$('#txt').textContent=n<tot&&baixou?'Baixando… '+Math.floor(100*n/tot)+'%'+(pc&&grande?' de '+Math.round(tot/1e6)+' MB. Só na primeira vez.':''):'Abrindo…'};
+ try{const v=velha||await(await fetch('versao.json')).json(),pc=PC&&v.pc,vj=pc?v.pc.jogo:v.jogo,vd=pc?v.pc.dados:v.dados?[v.dados]:[],tot=vj[1]+vd.reduce((a,d)=>a+d[1],0);let foi=0;const barra=n=>{n+=foi;$('#barra i').style.width=100*n/tot+'%';$('#txt').textContent=n<tot&&baixou?t('Baixando… ')+Math.floor(100*n/tot)+'%'+(pc&&grande?t(' de ')+Math.round(tot/1e6)+t(' MB. Só na primeira vez.'):''):t('Abrindo…')};
   const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(cod),'PBKDF2',false,['deriveKey']);
   const chave=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob(v.sal),c=>c.charCodeAt(0)),iterations:v.voltas},m,{name:'AES-GCM',length:256},false,['decrypt']);
   const j=await pegaAbre(vj,chave,barra,le()===cod);poe(cod);foi=vj[1];
@@ -99,20 +163,40 @@ async function entra(cod,velha){if(indo)return;indo=true;$('#f').hidden=true;$('
   // quem abriu no PC a versão leve: esquece o gráfico que ela tinha baixado sozinha ou só podia escolher
   if(pc)try{if(!localStorage.getItem('galpao-pc')){localStorage.removeItem('galpao-visual');localStorage.setItem('galpao-pc','1')}}catch(e){}
   await arruma(v,[vj,...vd].map(a=>a[0]));
-  window.ARQ=k=>u[k]||k;const h=new TextDecoder().decode(j['index.html']);document.activeElement&&document.activeElement.blur();document.open();document.write(h);document.close();
- }catch(e){indo=false;/* a internet caiu no meio da atualização: abre a versão que já estava guardada */if(e.message!=='codigo'&&!velha){let u=null;try{u=JSON.parse(localStorage.getItem(ULT));const cx=await caches.open(GUARDA),p=PC&&u.pc?[u.pc.jogo,...u.pc.dados]:[u.jogo,u.dados];for(const a of p)if(!await cx.match(a[0]))u=null}catch(x){u=null}if(u)return entra(cod,u)}if(e.message==='codigo'){poe('');pede('Código errado. Tente de novo.')}else if(!window.DecompressionStream||!window.crypto||!crypto.subtle)pede('Este aparelho precisa ser atualizado (iOS 16.4 ou mais novo).');else{pede('Não consegui baixar. Veja a internet e tente de novo.');$('#c').value=cod}}}
+  window.ARQ=k=>u[k]||k;const h=new TextDecoder().decode(j[lingua()==='en'&&j['en.html']?'en.html':'index.html']);document.activeElement&&document.activeElement.blur();document.open();document.write(h);document.close();
+ }catch(e){indo=false;/* a internet caiu no meio da atualização: abre a versão que já estava guardada */if(e.message!=='codigo'&&!velha){let u=null;try{u=JSON.parse(localStorage.getItem(ULT));const cx=await caches.open(GUARDA),p=PC&&u.pc?[u.pc.jogo,...u.pc.dados]:[u.jogo,u.dados];for(const a of p)if(!await cx.match(a[0]))u=null}catch(x){u=null}if(u)return entra(cod,u)}if(e.message==='codigo'){poe('');pede(t('Código errado. Tente de novo.'))}else if(!window.DecompressionStream||!window.crypto||!crypto.subtle)pede(t('Este aparelho precisa ser atualizado (iOS 16.4 ou mais novo).'));else{pede(t('Não consegui baixar. Veja a internet e tente de novo.'));$('#c').value=cod}}}
 $('#f').onsubmit=e=>{e.preventDefault();const c=limpa($('#c').value);if(c)entra(c)};
 const app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(/iPhone|iPad|Android/.test(navigator.userAgent)){$('#onde').hidden=true;if(!app)$('#dica').hidden=false}
-const site=v=>{$('#site').hidden=!v;document.body.classList.toggle('site',v);scrollTo(0,0)};
+const ANDR=/Android/.test(navigator.userAgent);if(ANDR||/iPhone|iPad/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1){$('#onde').hidden=true;if(ANDR){$('#dica').innerHTML=t('Para jogar em tela cheia: toque no menu <b>⋮</b> e depois em <b>Instalar</b> ou <b>Adicionar à tela inicial</b>. Digite o código lá, abrindo pelo ícone.');$('#andr').append($('#instala'))}if(!app)$('#dica').hidden=false}
+// vídeo do topo: entra por cima da foto depois que a página abriu; fica só a foto com economia de dados ou menos movimento.
+// Baixa inteiro antes de tocar, porque a Cloudflare não manda vídeo em pedaços e o iPhone exige isso
+const video=(()=>{const f=$('#fundo');let foi=false,ve=true;const toca=()=>{if(!f.src)return;if(ve&&!$('#site').hidden&&!document.hidden)f.play().then(()=>f.classList.add('on'),()=>{});else f.pause()};
+ new IntersectionObserver(e=>{ve=e[0].isIntersecting;toca()}).observe(f);document.addEventListener('visibilitychange',toca);
+ return async()=>{if(foi)return toca();if($('#site').hidden||navigator.connection?.saveData||/2g|3g/.test(navigator.connection?.effectiveType||'')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;foi=true;f.muted=true;
+  try{const r=await fetch(matchMedia('(max-aspect-ratio:1/1)').matches?'site/fundo-cel.mp4':'site/fundo.mp4');if(!r.ok)throw 0;f.src=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}));toca()}catch(e){foi=false}}})();
+const site=v=>{$('#site').hidden=!v;if(document.readyState==='complete')video();else addEventListener('load',()=>video(),{once:true});document.body.classList.toggle('site',v);scrollTo(0,0)};
 $('#joga').onclick=()=>{site(false);$('#volta').hidden=false;pede();$('#c').focus()};$('#volta').onclick=()=>site(true);
-let ins=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ins=e;if(!/iPhone|iPad|Android/.test(navigator.userAgent)){$('#instala').hidden=false;$('#barr').hidden=true}});
+let ins=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ins=e;$('#instala').hidden=false;$('#barr').hidden=true});
 // acabou de instalar: a página vira a janela do jogo, então sai do site e explica o próximo passo
 const instalou=()=>{$('#instala').hidden=true;if(indo||le())return;site(false);$('#volta').hidden=true;$('#dica').hidden=true;$('#pronto').hidden=false;pede();$('#c').focus()};
 addEventListener('appinstalled',instalou);matchMedia('(display-mode:standalone),(display-mode:fullscreen)').addEventListener?.('change',e=>{if(e.matches&&innerHeight<screen.height&&!$('#site').hidden)instalou()});
 $('#instala').onclick=async()=>{if(!ins)return;const q=ins;ins=null;$('#instala').hidden=true;try{await q.prompt()}catch(e){}};
-if(le())entra(le());else if(app)pede();else site(true);
+// mudança de endereço. MUDOU é preenchido por monta_app.mjs só no site antigo. O jogo vai depois do # do endereço: essa parte não sai do aparelho
+const MUDOU='',ANTIGO='https://lucaseleonel.github.io',LEVA=/^galpao-(?!(app|versao|entrar|erro-entrar|loja-ida|loja-teste|pc)$)/,b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function mala(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(LEVA.test(k))o[k]=localStorage.getItem(k)}return b64(new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()))}
+async function desfaz(t){if(t.length>2e6)throw 0;const u=Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),l=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;if((n+=value.length)>5e6)throw 0;p.push(value)}
+ const o=JSON.parse(await new Blob(p).text());if(!o||typeof o!=='object'||Array.isArray(o))throw 0;for(const k in o)if(LEVA.test(k)&&typeof o[k]==='string')localStorage.setItem(k,o[k])}
+const comeca=()=>{if(le())entra(le());else if(app)pede();else site(true)};
+async function chega(){const h=location.hash;if(!h.startsWith('#mudei='))return;history.replaceState(null,'',location.pathname);
+ // nunca por cima de um jogo que já está aqui
+ try{for(let i=0;i<localStorage.length;i++)if(/^galpao-(save-v1|conta$)/.test(localStorage.key(i)))return t('Este endereço já tem um jogo, e ele não foi trocado. Para trazer o antigo, use Ligar outro aparelho.')}catch(e){return}
+ let de='';try{de=new URL(document.referrer).origin}catch(e){}
+ if(de!==ANTIGO&&!await new Promise(r=>{$('#traz').hidden=false;$('#sim').onclick=()=>r(1);$('#nao').onclick=()=>r(0)})){$('#traz').hidden=true;return}$('#traz').hidden=true;
+ try{await desfaz(h.slice(7))}catch(e){return t('O jogo antigo não veio. Volte ao endereço antigo e tente de novo.')}}
+if(MUDOU){$('#mudou').hidden=false;$('#novo').textContent=MUDOU.replace('https://','').replace(/\/$/,'');const ios=navigator.standalone===true||!window.CompressionStream;$('#passos').hidden=!ios;$('#leva').hidden=ios;
+ $('#ir').onclick=async()=>{try{location.href=MUDOU+'#mudei='+await mala()}catch(e){location.href=MUDOU}};$('#copia').onclick=()=>navigator.clipboard.writeText(MUDOU).then(()=>{$('#copia').textContent=t('Copiado')},()=>{});$('#fica').onclick=()=>{$('#mudou').hidden=true;comeca()}}
+else chega().then(m=>{comeca();if(m)$('#aviso').textContent=m});
 }
 </script>
 </body></html>
