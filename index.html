@@ -194,7 +194,7 @@ async function chega(){const h=location.hash;if(!h.startsWith('#mudei='))return;
  let de='';try{de=new URL(document.referrer).origin}catch(e){}
  if(de!==ANTIGO&&!await new Promise(r=>{$('#traz').hidden=false;$('#sim').onclick=()=>r(1);$('#nao').onclick=()=>r(0)})){$('#traz').hidden=true;return}$('#traz').hidden=true;
  try{await desfaz(h.slice(7))}catch(e){return t('O jogo antigo não veio. Volte ao endereço antigo e tente de novo.')}}
-if(MUDOU){$('#mudou').hidden=false;$('#novo').textContent=MUDOU.replace('https://','').replace(/\/$/,'');const ios=navigator.standalone===true||!window.CompressionStream;$('#passos').hidden=!ios;$('#leva').hidden=ios;
+if(MUDOU){$('#mudou').hidden=false;$('#novo').textContent=MUDOU.replace('https://','').replace(/\/$/,'');const ios=navigator.standalone===true||!window.CompressionStream;$('#passos').hidden=!ios;$('#leva').hidden=ios;$('#fica').hidden=!ios;/* site antigo parou em 27/12/2026: só o ícone do iPhone ainda abre o jogo, para pegar os 6 números */
  $('#ir').onclick=async()=>{try{location.href=MUDOU+'#mudei='+await mala()}catch(e){location.href=MUDOU}};$('#copia').onclick=()=>navigator.clipboard.writeText(MUDOU).then(()=>{$('#copia').textContent=t('Copiado')},()=>{});$('#fica').onclick=()=>{$('#mudou').hidden=true;comeca()}}
 else chega().then(m=>{comeca();if(m)$('#aviso').textContent=m});
 }
